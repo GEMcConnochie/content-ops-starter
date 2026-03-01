@@ -1,0 +1,184 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tools = [
+  {
+    slug: 'sweat-rate',
+    title: 'Sweat Rate Calculator',
+    description: 'Calculate your personal sweat rate, fluid replacement targets, and sodium requirements using your actual test data. Based on McCubbin et al. (2024).',
+    category: 'Hydration',
+    reference: 'McCubbin et al., 2024',
+    status: 'live',
+    icon: '💧',
+  },
+  {
+    slug: '#',
+    title: 'Carbohydrate Periodisation',
+    description: 'Plan your carbohydrate intake around training load, session type, and competition goals.',
+    category: 'Nutrition',
+    reference: 'Coming soon',
+    status: 'soon',
+    icon: '🍌',
+  },
+  {
+    slug: '#',
+    title: 'Heat Acclimation Planner',
+    description: 'Design an evidence-based heat preparation protocol for competition in hot environments.',
+    category: 'Environment',
+    reference: 'Coming soon',
+    status: 'soon',
+    icon: '🌡️',
+  },
+  {
+    slug: '#',
+    title: 'Critical Velocity Estimator',
+    description: 'Estimate your critical velocity and D\' from time trial or training data.',
+    category: 'Training',
+    reference: 'Coming soon',
+    status: 'soon',
+    icon: '⚡',
+  },
+];
+---
+
+<Layout title="Calculators" description="Evidence-based performance calculators from GEM Performance.">
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Performance Tools</div>
+      <h1>Calculators</h1>
+      <p>Your individual data, run through evidence-based models. Personalised recommendations you can actually use.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="tools-grid">
+        {tools.map(tool => (
+          <a
+            href={tool.status === 'live' ? `/calculators/${tool.slug}` : undefined}
+            class={`tool-card ${tool.status === 'soon' ? 'tool-card-soon' : ''}`}
+          >
+            <div class="tool-icon">{tool.icon}</div>
+            <div class="tool-body">
+              <div class="tool-meta">
+                <span class="gem-card-tag">{tool.category}</span>
+                {tool.status === 'soon' && <span class="soon-badge">Coming Soon</span>}
+                {tool.status === 'live' && <span class="live-badge">Live</span>}
+              </div>
+              <h2 class="tool-title">{tool.title}</h2>
+              <p class="tool-desc">{tool.description}</p>
+              <div class="tool-footer">
+                <span class="tool-ref">{tool.reference}</span>
+                {tool.status === 'live' && <span class="gem-link">Open tool →</span>}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .tools-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .tool-card {
+    display: flex;
+    gap: 24px;
+    background: white;
+    border: 1.5px solid var(--gem-border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.25s;
+    align-items: flex-start;
+  }
+
+  .tool-card:not(.tool-card-soon):hover {
+    border-color: var(--gem-light);
+    box-shadow: 0 8px 32px rgba(45,27,105,0.1);
+    transform: translateY(-2px);
+  }
+
+  .tool-card-soon {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .tool-icon {
+    font-size: 40px;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    background: var(--gem-pale);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tool-body { flex: 1; }
+
+  .tool-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .soon-badge {
+    background: #f0f0f0;
+    color: #999;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .live-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tool-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 8px;
+  }
+
+  .tool-desc {
+    font-size: 14px;
+    color: var(--gem-muted);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 16px;
+  }
+
+  .tool-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tool-ref {
+    font-size: 12px;
+    color: var(--gem-muted);
+    font-style: italic;
+  }
+</style>

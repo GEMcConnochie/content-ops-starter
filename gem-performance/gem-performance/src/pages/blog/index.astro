@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const posts = [
+  {
+    slug: 'hydration-sodium-guide',
+    title: 'Sodium & Hydration: What the Research Actually Says',
+    excerpt: 'A deep-dive into when sodium replacement matters, when it doesn\'t, and how to find your personal sweet spot based on McCubbin et al. (2024).',
+    category: 'Hydration',
+    date: 'March 2025',
+    readTime: '8 min read',
+  },
+  {
+    slug: 'heat-stress-nutrition',
+    title: 'Nourishing Performance on a Warming Planet',
+    excerpt: 'How climate change is reshaping nutrition strategies for athletes and what you can do about it right now.',
+    category: 'Nutrition',
+    date: 'February 2025',
+    readTime: '10 min read',
+  },
+  {
+    slug: 'critical-velocity-running',
+    title: 'Critical Velocity: The Training Threshold You Should Know',
+    excerpt: 'Understanding the boundary between heavy and severe intensity domains, and why it matters for your training zones.',
+    category: 'Training',
+    date: 'January 2025',
+    readTime: '7 min read',
+  },
+];
+---
+
+<Layout title="Blog" description="Sport science research summaries and performance insights from GEM Performance.">
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Research & Insights</div>
+      <h1>The Blog</h1>
+      <p>Sport science translated into performance gems — clear, evidence-based, and actually useful.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-row">
+        <a href="/blog" class="filter-btn active">All</a>
+        <a href="/blog/category/hydration" class="filter-btn">Hydration</a>
+        <a href="/blog/category/nutrition" class="filter-btn">Nutrition</a>
+        <a href="/blog/category/training" class="filter-btn">Training</a>
+      </div>
+
+      <div class="posts-list">
+        {posts.map(post => (
+          <a href={`/blog/${post.slug}`} class="post-row">
+            <div class="post-row-meta">
+              <span class="gem-card-tag">{post.category}</span>
+              <span class="post-date">{post.date} · {post.readTime}</span>
+            </div>
+            <h2 class="post-row-title">{post.title}</h2>
+            <p class="post-row-excerpt">{post.excerpt}</p>
+            <span class="gem-link">Read article →</span>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gem-muted);
+    background: white;
+    border: 1.5px solid var(--gem-border);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gem-deep);
+    color: white;
+    border-color: var(--gem-deep);
+  }
+
+  .posts-list {
+    display: grid;
+    gap: 2px;
+  }
+
+  .post-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--gem-border);
+    transition: all 0.2s;
+  }
+
+  .post-row:first-child { border-top: 1px solid var(--gem-border); }
+
+  .post-row:hover .post-row-title { color: var(--gem-bright); }
+
+  .post-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .post-date {
+    font-size: 12px;
+    color: var(--gem-muted);
+  }
+
+  .post-row-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--gem-deep);
+    transition: color 0.2s;
+    line-height: 1.2;
+  }
+
+  .post-row-excerpt {
+    font-size: 15px;
+    color: var(--gem-muted);
+    max-width: 680px;
+    line-height: 1.6;
+  }
+</style>

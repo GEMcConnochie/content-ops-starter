@@ -1,0 +1,127 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Sweat Rate Calculator" description="Calculate your personal sweat rate, fluid replacement targets and sodium requirements.">
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">Hydration Tool</div>
+      <h1>Sweat Rate Calculator</h1>
+      <p>Personal fluid and sodium targets based on your actual test data. Grounded in McCubbin et al. (2024).</p>
+    </div>
+  </section>
+
+  <div class="calc-wrapper">
+
+    <div class="calc-about-inner">
+      <div class="ca-item">
+        <div class="ca-icon">📏</div>
+        <div>
+          <div class="ca-label">Method</div>
+          <div class="ca-val">Measured sweat loss</div>
+        </div>
+      </div>
+      <div class="ca-item">
+        <div class="ca-icon">🔬</div>
+        <div>
+          <div class="ca-label">Evidence base</div>
+          <div class="ca-val">McCubbin et al. 2024</div>
+        </div>
+      </div>
+      <div class="ca-item">
+        <div class="ca-icon">⏱️</div>
+        <div>
+          <div class="ca-label">Time to complete</div>
+          <div class="ca-val">2 minutes</div>
+        </div>
+      </div>
+    </div>
+
+    <iframe
+      src="/tools/sweat-rate-calculator.html"
+      id="calc-frame"
+      frameborder="0"
+      scrolling="no"
+      title="Sweat Rate Calculator"
+    ></iframe>
+
+    <div class="calc-refs">
+      <h3>References</h3>
+      <p>McCubbin AJ, Irwin CG, Costa RJS (2024). Nourishing Physical Productivity and Performance On a Warming Planet. <em>Current Nutrition Reports</em> 13:399–411.</p>
+      <p>McCubbin AJ (2023). Modelling sodium requirements of athletes. <em>Eur J Sport Sci</em> 23(6):992–1000.</p>
+      <p class="disclaimer">⚠️ For educational purposes only. Consult a sports dietitian for personalised guidance.</p>
+    </div>
+
+  </div>
+
+</Layout>
+
+<style>
+  .calc-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .calc-about-inner {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    background: white;
+    border: 1px solid var(--gem-border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 28px;
+  }
+
+  .ca-item { display: flex; align-items: center; gap: 12px; }
+  .ca-icon { font-size: 24px; }
+  .ca-label { font-size: 11px; color: var(--gem-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .ca-val { font-size: 14px; font-weight: 500; color: var(--gem-deep); }
+
+  #calc-frame {
+    width: 100%;
+    min-height: 1200px;
+    border-radius: 16px;
+    border: 1px solid var(--gem-border);
+    background: #0d1117;
+    display: block;
+  }
+
+  .calc-refs {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--gem-pale);
+    border-radius: 12px;
+    border: 1px solid var(--gem-border);
+  }
+
+  .calc-refs h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 12px;
+  }
+
+  .calc-refs p { font-size: 13px; color: var(--gem-muted); line-height: 1.6; margin-bottom: 6px; }
+  .disclaimer { font-size: 12px; margin-top: 12px; }
+</style>
+
+<script>
+  const frame = document.getElementById('calc-frame');
+  if (frame) {
+    frame.addEventListener('load', function() {
+      const resize = () => {
+        try {
+          const h = frame.contentDocument.body.scrollHeight;
+          frame.style.height = (h + 60) + 'px';
+        } catch(e) {}
+      };
+      resize();
+      setTimeout(resize, 600);
+      setTimeout(resize, 2500);
+    });
+  }
+</script>

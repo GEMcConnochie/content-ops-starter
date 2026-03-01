@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweat Rate Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #2a3441;
+    --accent: #00d4aa;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --success: #3fb950;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 0 0 60px;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,212,170,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,107,107,0.05) 0%, transparent 50%);
+  }
+
+  header {
+    padding: 40px 24px 28px;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #00a882);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .tagline {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  .tagline span { color: var(--accent); }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 24px 0;
+    display: grid;
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  input, select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,170,0.12);
+  }
+
+  input::placeholder { color: var(--muted); }
+
+  .unit {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .toggle-row {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .calc-btn {
+    background: linear-gradient(135deg, var(--accent), #00a882);
+    color: var(--bg);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,212,170,0.25);
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .result-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .result-card.warn::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .result-card.high::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+
+  .result-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .result-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .result-card.warn .result-value { color: var(--accent3); }
+  .result-card.high .result-value { color: var(--accent2); }
+
+  .result-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hidden { display: none !important; }
+
+  .rec-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .rec-list li {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .rec-list li .icon {
+    font-size: 16px;
+    margin-top: 1px;
+  }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-warn { color: var(--accent3); font-weight: 600; }
+
+  .info-strip {
+    background: rgba(0,212,170,0.06);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  .info-strip strong { color: var(--accent); }
+
+  .sodium-need-bar {
+    background: var(--bg);
+    border-radius: 6px;
+    height: 8px;
+    margin-top: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sodium-need-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.6s ease;
+  }
+
+  .range-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  footer {
+    max-width: 860px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-row">
+    <div class="logo-icon">💧</div>
+    <h1>Sweat Rate Calculator</h1>
+  </div>
+  <p class="tagline">Science-based fluid & sodium recommendations for endurance athletes.<br>
+  Based on research by <span>McCubbin et al. (2024)</span> — Current Nutrition Reports.</p>
+</header>
+
+<main>
+
+  <!-- Units toggle -->
+  <div style="display:flex; align-items:center; gap:12px;">
+    <span style="font-size:12px; color:var(--muted);">UNITS</span>
+    <div class="toggle-row" style="width:200px;">
+      <button class="toggle-btn active" onclick="setUnits('metric')">Metric (kg)</button>
+      <button class="toggle-btn" onclick="setUnits('imperial')">Imperial (lb)</button>
+    </div>
+  </div>
+
+  <!-- Step 1: Sweat Rate Test Data -->
+  <div class="card">
+    <div class="card-title"><span class="step-badge">1</span> Sweat Rate Test Data</div>
+    <p class="info-strip" style="margin-bottom:18px;">
+      Weigh yourself (without clothing) <strong>before</strong> and <strong>immediately after</strong> exercise. Collect fluid intake during. No urination during exercise for best accuracy.
+    </p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Pre-exercise body weight</label>
+        <input type="number" id="pre_weight" placeholder="70.0" step="0.1">
+        <span class="unit" id="weight_unit">kg</span>
+      </div>
+      <div class="field">
+        <label>Post-exercise body weight</label>
+        <input type="number" id="post_weight" placeholder="69.0" step="0.1">
+        <span class="unit" id="weight_unit2">kg</span>
+      </div>
+      <div class="field">
+        <label>Fluid consumed during exercise</label>
+        <input type="number" id="fluid_consumed" placeholder="500" step="50">
+        <span class="unit">ml (or enter 0 if none)</span>
+      </div>
+      <div class="field">
+        <label>Exercise duration</label>
+        <input type="number" id="duration" placeholder="60" step="5">
+        <span class="unit">minutes</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:20px 0;"></div>
+
+    <p class="section-label">Sweat Sodium Concentration</p>
+    <div class="grid-2">
+      <div class="field">
+        <label>Do you have a tested value?</label>
+        <select id="sodium_known">
+          <option value="unknown">Unknown – use population average</option>
+          <option value="tested">I have my tested value</option>
+        </select>
+      </div>
+      <div class="field" id="sodium_input_field" style="display:none;">
+        <label>Your sweat sodium (whole-body)</label>
+        <input type="number" id="sodium_conc" placeholder="40" step="1">
+        <span class="unit">mmol/L (20–80 typical range)</span>
+      </div>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6;">Typical range is 20–80 mmol/L. If unknown, the population midpoint (40 mmol/L) is used. For best accuracy, get a <strong style="color:var(--accent)">whole-body</strong> sweat sodium test — single-site patch tests can be inaccurate.</p>
+  </div>
+
+  <!-- Step 2: Event Planning -->
+  <div class="card">
+    <div class="card-title"><span class="step-badge">2</span> Event Planning</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Target event duration</label>
+        <input type="number" id="event_duration" placeholder="optional" step="15">
+        <span class="unit">minutes — leave blank to use session duration only</span>
+      </div>
+      <div class="field">
+        <label>Activity type</label>
+        <select id="activity">
+          <option value="cycling">Cycling</option>
+          <option value="running">Running</option>
+          <option value="other">Other / Mixed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:18px 0;"></div>
+
+    <p class="section-label">Fluid replacement target</p>
+    <div class="toggle-row" style="width:100%; max-width:340px;">
+      <button class="toggle-btn active" id="fl60" onclick="setFluidTarget(60)">60% of loss</button>
+      <button class="toggle-btn" id="fl65" onclick="setFluidTarget(65)">65% of loss</button>
+      <button class="toggle-btn" id="fl70" onclick="setFluidTarget(70)">70% of loss</button>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:8px;">Research supports replacing 60–70% of sweat losses. Sodium replacement is only meaningful when replacing ≥60% of losses.</p>
+
+    <button class="calc-btn" onclick="calculate()">▶ CALCULATE RECOMMENDATIONS</button>
+  </div>
+
+  <!-- Results -->
+  <div class="card hidden" id="results_card">
+    <div class="card-title"><span class="step-badge">3</span> Your Results</div>
+
+
+    <div class="results-grid" id="results_grid"></div>
+
+    <div style="margin-top:24px;">
+      <div class="card-title" style="font-size:10px; margin-bottom:14px;">SODIUM REPLACEMENT NEED</div>
+      <div id="sodium_context"></div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="card-title" style="font-size:10px; margin-bottom:14px;">SESSION RECOMMENDATIONS</div>
+      <ul class="rec-list" id="recs_list"></ul>
+    </div>
+
+    <div style="margin-top:24px;" id="carb_rec_section">
+      <div class="card-title" style="font-size:10px; margin-bottom:14px;">CARBOHYDRATE TARGETS</div>
+      <div id="carb_recs"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>References & methodology:</strong><br>
+  McCubbin AJ, Irwin CG, Costa RJS (2024). <em>Nourishing Physical Productivity and Performance On a Warming Planet.</em> Current Nutrition Reports 13:399–411.<br>
+  McCubbin AJ (2023). Modelling sodium requirements of athletes. <em>Eur J Sport Sci</em> 23(6):992–1000.<br>
+  Fluid replacement target: 60–70% of sweat losses per session (ACSM/Sports Dietitians Australia guidelines).<br>
+  Sodium replacement: 30–65% of whole-body sweat sodium, only required when fluid replacement &gt;60–80% of losses.<br>
+  <br>
+  ⚠️ This tool is for educational purposes. Consult a sports dietitian for personalised guidance.
+</footer>
+
+<script>
+let units = 'metric';
+let fluidTarget = 60;
+
+function setUnits(u) {
+  units = u;
+  document.querySelectorAll('.toggle-btn').forEach(b => {
+    if (b.textContent.includes(u === 'metric' ? 'Metric' : 'Imperial')) b.classList.add('active');
+    else if (b.textContent.includes(u === 'metric' ? 'Imperial' : 'Metric')) b.classList.remove('active');
+  });
+  const lbl = u === 'metric' ? 'kg' : 'lb';
+  document.getElementById('weight_unit').textContent = lbl;
+  document.getElementById('weight_unit2').textContent = lbl;
+}
+
+function setFluidTarget(pct) {
+  fluidTarget = pct;
+  ['fl60','fl65','fl70'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById('fl' + pct).classList.add('active');
+}
+
+document.getElementById('sodium_known').addEventListener('change', function() {
+  const show = this.value === 'tested';
+  document.getElementById('sodium_input_field').style.display = show ? 'flex' : 'none';
+});
+
+function toKg(val) {
+  return units === 'imperial' ? val * 0.453592 : val;
+}
+
+function fmt(n, dec = 0) {
+  return n.toFixed(dec);
+}
+
+function calculate() {
+  const pre = parseFloat(document.getElementById('pre_weight').value);
+  const post = parseFloat(document.getElementById('post_weight').value);
+  const fluidMl = parseFloat(document.getElementById('fluid_consumed').value) || 0;
+  const durMin = parseFloat(document.getElementById('duration').value);
+  const eventDurMin = parseFloat(document.getElementById('event_duration').value) || 0;
+
+  if (isNaN(pre) || isNaN(post) || isNaN(durMin) || pre <= 0 || post <= 0 || durMin <= 0) {
+    alert('Please fill in pre/post weight and duration.');
+    return;
+  }
+
+  const preKg = toKg(pre);
+  const postKg = toKg(post);
+
+  // Mass loss in kg (1 kg ≈ 1 L sweat)
+  const massLossKg = preKg - postKg;
+  // Fluid consumed in L
+  const fluidL = fluidMl / 1000;
+  // Total sweat loss = mass loss + fluid consumed (conservation)
+  const totalSweatL = massLossKg + fluidL;
+  // Sweat rate (L/hr)
+  const sweatRateLhr = totalSweatL / (durMin / 60);
+  // Body mass % loss
+  const bmloss = ((massLossKg / preKg) * 100);
+
+  // Fluid targets
+  const targetFluidPerHour = sweatRateLhr * (fluidTarget / 100);
+  const targetFluidEvent = targetFluidPerHour * (eventDurMin / 60);
+
+  // Sodium
+  const sodiumKnown = document.getElementById('sodium_known').value === 'tested';
+  let sodiumMmolL = 40; // population midpoint default (range 20–80)
+  if (sodiumKnown) {
+    const v = parseFloat(document.getElementById('sodium_conc').value);
+    if (!isNaN(v) && v > 0) sodiumMmolL = v;
+  }
+  // Sodium in mg/L: mmol/L × 23 mg/mmol
+  const sodiumMgL = sodiumMmolL * 23;
+
+  // Sodium replacement range: 30–65% of whole-body sweat sodium (per McCubbin 2023)
+  // But only relevant if replacing >60% fluids
+  const sodNeedLow = sodiumMgL * 0.30;   // mg/L
+  const sodNeedHigh = sodiumMgL * 0.65;  // mg/L
+  // Recommended: ~50–60% (Fuelin / McCubbin Q&A)
+  const sodiumRecMgL = sodiumMgL * 0.55; // midpoint of 50-60%
+
+  // Per hour sodium (mg/hr)
+  const sodiumMgHrLow = sodNeedLow * sweatRateLhr;
+  const sodiumMgHrHigh = sodNeedHigh * sweatRateLhr;
+  const sodiumMgHrRec = sodiumRecMgL * sweatRateLhr;
+
+  // Need sodium?
+  // Session duration gates everything — if the session itself is under 60 min,
+  // never recommend sodium regardless of event duration.
+  // If session is long enough, use the longer of session or event duration
+  // so athletes training short for a long event still see relevant guidance.
+  const longerDur = eventDurMin > 0 ? Math.max(durMin, eventDurMin) : durMin;
+  const needsSodium = (fluidTarget >= 60 && durMin >= 60 && longerDur >= 180);
+  const maybeSodium = (fluidTarget >= 60 && durMin >= 60 && longerDur >= 90);
+
+  // Carb targets per activity
+  const activity = document.getElementById('activity').value;
+  const carbLow = activity === 'cycling' ? 90 : 50;
+  const carbHigh = activity === 'cycling' ? 120 : 90;
+
+  // Build results
+  document.getElementById('results_card').classList.remove('hidden');
+
+  // Result cards
+  const bmClass = bmloss > 3 ? 'high' : bmloss > 2 ? 'warn' : '';
+  const grid = document.getElementById('results_grid');
+  grid.innerHTML = `
+    <div class="result-card ${bmClass}">
+      <div class="result-label">Total sweat loss</div>
+      <div class="result-value">${fmt(totalSweatL * 1000)}ml</div>
+      <div class="result-sub">${fmt(totalSweatL, 2)} L total</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Sweat rate</div>
+      <div class="result-value">${fmt(sweatRateLhr * 1000)}ml</div>
+      <div class="result-sub">per hour</div>
+    </div>
+    <div class="result-card ${bmClass}">
+      <div class="result-label">Body mass loss</div>
+      <div class="result-value">${fmt(bmloss, 1)}%</div>
+      <div class="result-sub">${fmt(massLossKg * 1000)}g / ${fmt(massLossKg, 2)}kg</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Fluid target / hr</div>
+      <div class="result-value">${fmt(targetFluidPerHour * 1000)}ml</div>
+      <div class="result-sub">${fluidTarget}% of sweat rate</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Fluid for event (${fmt(eventDurMin/60,1)}h)</div>
+      <div class="result-value">${fmt(targetFluidEvent * 1000)}ml</div>
+      <div class="result-sub">${fmt(targetFluidEvent, 2)} L total</div>
+    </div>
+    <div class="result-card ${sodiumMmolL > 60 ? 'warn' : ''}">
+      <div class="result-label">Sweat sodium (${sodiumKnown ? 'tested' : 'est.'})</div>
+      <div class="result-value">${fmt(sodiumMgL)}mg</div>
+      <div class="result-sub">per litre (${fmt(sodiumMmolL)} mmol/L)</div>
+    </div>
+  `;
+
+  // Sodium context
+  const sodCtx = document.getElementById('sodium_context');
+  const pct = Math.min(100, (sodiumMmolL / 80) * 100);
+
+  sodCtx.innerHTML = `
+    <div class="info-strip" style="margin-bottom:12px;">
+      <strong>Sweat sodium range:</strong> 20–80 mmol/L (460–1840 mg/L). Your estimated concentration is 
+      <strong>${fmt(sodiumMmolL)} mmol/L (${fmt(sodiumMgL)} mg/L)</strong>
+      ${sodiumKnown ? '(from your test)' : '— using population midpoint. Get tested for precision.'}.
+    </div>
+
+    <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:11px; color:var(--muted);">YOUR SWEAT SODIUM</span>
+        <span style="font-size:13px; color:var(--accent); font-weight:600;">${fmt(sodiumMmolL)} mmol/L</span>
+      </div>
+      <div class="sodium-need-bar">
+        <div class="sodium-need-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="range-row"><span>Low (20)</span><span>Average (40–50)</span><span>High (80)</span></div>
+
+      <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div style="background:var(--bg); border-radius:8px; padding:12px;">
+          <div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Sodium range (30–65%)</div>
+          <div style="font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--accent3);">${fmt(sodiumMgHrLow)}–${fmt(sodiumMgHrHigh)}</div>
+          <div style="font-size:11px; color:var(--muted);">mg per hour</div>
+        </div>
+        <div style="background:var(--bg); border-radius:8px; padding:12px;">
+          <div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Recommended start (50–60%)</div>
+          <div style="font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--accent);">~${fmt(sodiumMgHrRec)}</div>
+          <div style="font-size:11px; color:var(--muted);">mg per hour</div>
+        </div>
+      </div>
+      ${!needsSodium && !maybeSodium ? `<p style="font-size:12px; color:var(--muted); margin-top:12px; line-height:1.6;">
+        ℹ️ Sessions under 90 min with &lt;60% fluid replacement may not require added sodium — blood sodium rises naturally as plasma volume decreases.
+      </p>` : ''}
+    </div>
+  `;
+
+  // Recommendations
+  const recs = [];
+  const hourlyDrink = fmt(targetFluidPerHour * 1000);
+
+  recs.push({
+    icon: '💧',
+    text: `Drink <span class="highlight">${hourlyDrink} ml/hr</span> during exercise (${fluidTarget}% of your sweat rate of ${fmt(sweatRateLhr*1000)} ml/hr).`
+  });
+
+  if (bmloss > 3) {
+    recs.push({
+      icon: '⚠️',
+      text: `Body mass loss was <span class="highlight-warn">${fmt(bmloss,1)}%</span> — above the 3% threshold linked to performance decline in weight-supported activities. Increase fluid intake in future sessions.`
+    });
+  } else if (bmloss > 2) {
+    recs.push({
+      icon: '🔶',
+      text: `Body mass loss was <span class="highlight-warn">${fmt(bmloss,1)}%</span>. Evidence is mixed at &lt;2%, but aim to reduce further. Consider drinking closer to ${fmt(targetFluidPerHour*1000)} ml/hr consistently.`
+    });
+  } else {
+    recs.push({
+      icon: '✅',
+      text: `Body mass loss of <span class="highlight">${fmt(bmloss,1)}%</span> is within the safe zone (&lt;2%). Your hydration strategy is working.`
+    });
+  }
+
+  if (needsSodium) {
+    recs.push({
+      icon: '🧂',
+      text: `For your <span class="highlight">${fmt(eventDurMin/60,1)}-hour event</span>, add sodium. Start at <span class="highlight">~${fmt(sodiumMgHrRec)} mg/hr</span> and adjust based on taste, thirst, and GI tolerance.`
+    });
+    recs.push({
+      icon: '🔬',
+      text: `${sodiumKnown ? 'Your tested sweat sodium is ' + fmt(sodiumMmolL) + ' mmol/L.' : 'Your sweat sodium is estimated. Consider getting a <span class="highlight">whole-body sweat sodium test</span> for precision — single-site patch tests may not be accurate.'}`
+    });
+  } else if (maybeSodium) {
+    recs.push({
+      icon: '🧂',
+      text: `Sessions approaching 90+ min: consider adding <span class="highlight">~${fmt(sodiumMgHrRec)} mg/hr sodium</span> to practice your strategy for longer events.`
+    });
+  } else {
+    recs.push({
+      icon: 'ℹ️',
+      text: `Sodium replacement is likely unnecessary for shorter sessions where fluid replacement is modest. Blood sodium naturally rises as sweat is not fully replaced.`
+    });
+  }
+
+  // Post-exercise rehydration
+  recs.push({
+    icon: '🔄',
+    text: `Post-exercise: drink <span class="highlight">~125–150%</span> of remaining fluid deficit (~${fmt(massLossKg * 1250)}–${fmt(massLossKg * 1500)} ml) over the 4 hours after this session.`
+  });
+
+  recs.push({
+    icon: '🧊',
+    text: `In hot conditions (&gt;33°C), consider <span class="highlight">cold beverages (&lt;10°C)</span> — research shows these improve voluntary fluid intake and thermal comfort.`
+  });
+
+  const recsList = document.getElementById('recs_list');
+  recsList.innerHTML = recs.map(r => `<li><span class="icon">${r.icon}</span><span>${r.text}</span></li>`).join('');
+
+  // Carb recs
+  document.getElementById('carb_recs').innerHTML = `
+    <div class="info-strip">
+      <strong>${activity === 'cycling' ? 'Cycling' : activity === 'running' ? 'Running' : 'Mixed activity'} carbohydrate target:</strong>
+      <span class="highlight"> ${carbLow}–${carbHigh} g/hr</span> to maximise performance. Use multiple transportable carbohydrate sources (glucose + fructose) for higher intakes. Practice gut training for sessions targeting &gt;60 g/hr. High carbohydrate availability also supports gastrointestinal integrity in the heat.
+    </div>
+  `;
+
+  document.getElementById('results_card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

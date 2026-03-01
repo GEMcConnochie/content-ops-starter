@@ -1,0 +1,616 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Disseminating sport science into performance gems — tools and research summaries to support peak performance." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} — GEM Performance</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img src="/logo.png" alt="GEM Performance" class="nav-logo" />
+      <span class="nav-name">GEM <span>Performance</span></span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li class="dropdown">
+        <button class="nav-link dropdown-btn">
+          Blog <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="/blog">All Posts</a></li>
+          <li><a href="/blog/category/hydration">Hydration</a></li>
+          <li><a href="/blog/category/nutrition">Nutrition</a></li>
+          <li><a href="/blog/category/training">Training</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <button class="nav-link dropdown-btn">
+          Calculators <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="/calculators">All Tools</a></li>
+          <li><a href="/calculators/sweat-rate">Sweat Rate</a></li>
+        </ul>
+      </li>
+      <li><a href="/about" class="nav-link">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <slot />
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/logo.png" alt="GEM Performance" class="footer-logo" />
+      <div>
+        <div class="footer-name">GEM Performance</div>
+        <div class="footer-tagline">Disseminating sport science into performance gems</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Explore</div>
+        <a href="/blog">Blog</a>
+        <a href="/calculators">Calculators</a>
+        <a href="/about">About</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tools</div>
+        <a href="/calculators/sweat-rate">Sweat Rate Calculator</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© {new Date().getFullYear()} GEM Performance · G.E.McConnochie PhD</span>
+    <span>For educational purposes only</span>
+  </div>
+</footer>
+
+<style is:global>
+  :root {
+    --gem-deep: #2d1b69;
+    --gem-mid: #3d2494;
+    --gem-bright: #5b3fd4;
+    --gem-light: #8b70e8;
+    --gem-pale: #e8e4f8;
+    --gem-bg: #faf9fe;
+    --gem-surface: #ffffff;
+    --gem-border: #e2ddf5;
+    --gem-text: #1a1528;
+    --gem-muted: #6b6280;
+    --gem-accent: #9d4edd;
+    --nav-h: 72px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--gem-bg);
+    color: var(--gem-text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main { flex: 1; }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    background: rgba(250, 249, 254, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gem-border);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo { width: 36px; height: 36px; object-fit: contain; }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-name span { color: var(--gem-bright); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin-left: auto;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gem-muted);
+    transition: all 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--gem-deep);
+    background: var(--gem-pale);
+  }
+
+  /* Dropdowns */
+  .dropdown { position: relative; }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: white;
+    border: 1px solid var(--gem-border);
+    border-radius: 12px;
+    padding: 8px;
+    min-width: 180px;
+    list-style: none;
+    box-shadow: 0 8px 32px rgba(45,27,105,0.12);
+    z-index: 200;
+  }
+
+  .dropdown:hover .dropdown-menu,
+  .dropdown-menu:hover { display: block; }
+
+  .dropdown-menu li a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--gem-muted);
+    transition: all 0.15s;
+  }
+
+  .dropdown-menu li a:hover {
+    background: var(--gem-pale);
+    color: var(--gem-deep);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: auto;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gem-deep);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: white;
+      border-bottom: 1px solid var(--gem-border);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 12px 24px 20px;
+      gap: 0;
+      box-shadow: 0 8px 24px rgba(45,27,105,0.1);
+    }
+
+    .nav-links.open { display: flex; }
+
+    .dropdown-menu {
+      position: static;
+      box-shadow: none;
+      border: none;
+      background: var(--gem-pale);
+      border-radius: 8px;
+      margin: 4px 0 8px;
+    }
+
+    .dropdown:hover .dropdown-menu { display: none; }
+    .dropdown-menu.open { display: block; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gem-deep);
+    color: rgba(255,255,255,0.7);
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .footer-logo { width: 44px; height: 44px; object-fit: contain; opacity: 0.9; }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 260px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gem-light);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  /* ── SHARED PAGE STYLES ── */
+  .page-hero {
+    background: linear-gradient(135deg, var(--gem-deep) 0%, var(--gem-mid) 60%, var(--gem-bright) 100%);
+    color: white;
+    padding: 80px 24px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .page-hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .page-hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .page-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .page-hero p {
+    font-size: 17px;
+    opacity: 0.8;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section { padding: 64px 0; }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .gem-card {
+    background: white;
+    border: 1px solid var(--gem-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(45,27,105,0.12);
+    border-color: var(--gem-light);
+  }
+
+  .gem-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+
+  .gem-card-tag {
+    display: inline-block;
+    background: var(--gem-pale);
+    color: var(--gem-bright);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .gem-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .gem-card p {
+    font-size: 14px;
+    color: var(--gem-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .gem-card-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--gem-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gem-card-date { font-size: 12px; color: var(--gem-muted); }
+
+  .gem-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gem-bright);
+    transition: gap 0.2s;
+  }
+
+  .gem-link:hover { gap: 10px; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gem-bright);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--gem-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(91,63,212,0.3);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gem-bright);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1.5px solid var(--gem-bright);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-ghost:hover {
+    background: var(--gem-pale);
+  }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--gem-muted);
+    margin-bottom: 36px;
+    max-width: 500px;
+  }
+
+  /* Prose for blog posts */
+  .prose {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .prose h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin: 40px 0 16px;
+  }
+
+  .prose h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gem-deep);
+    margin: 28px 0 12px;
+  }
+
+  .prose p { margin-bottom: 20px; color: var(--gem-text); line-height: 1.8; }
+
+  .prose ul, .prose ol {
+    padding-left: 24px;
+    margin-bottom: 20px;
+  }
+
+  .prose li { margin-bottom: 8px; line-height: 1.7; }
+
+  .prose blockquote {
+    border-left: 3px solid var(--gem-bright);
+    padding: 12px 20px;
+    background: var(--gem-pale);
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+    font-style: italic;
+    color: var(--gem-deep);
+  }
+
+  .prose strong { color: var(--gem-deep); font-weight: 600; }
+
+  .prose a { color: var(--gem-bright); text-decoration: underline; }
+</style>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger?.addEventListener('click', () => navLinks?.classList.toggle('open'));
+
+  // Dropdown on mobile tap
+  document.querySelectorAll('.dropdown-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const menu = btn.nextElementSibling;
+      menu?.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>

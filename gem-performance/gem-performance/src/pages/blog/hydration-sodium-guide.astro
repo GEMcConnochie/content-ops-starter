@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Sodium & Hydration: What the Research Actually Says" description="When sodium replacement matters, when it doesn't, and how to find your personal sweet spot.">
+
+  <article>
+    <header class="post-header">
+      <div class="container">
+        <div class="post-meta-top">
+          <a href="/blog" class="back-link">← Blog</a>
+          <span class="gem-card-tag">Hydration</span>
+        </div>
+        <h1 class="post-title">Sodium & Hydration: What the Research Actually Says</h1>
+        <div class="post-meta">
+          <span>G.E.McConnochie PhD</span>
+          <span>·</span>
+          <span>March 2025</span>
+          <span>·</span>
+          <span>8 min read</span>
+        </div>
+        <p class="post-lead">
+          The debate around sodium and hydration in endurance sport has been ongoing for decades. Here's what the current evidence actually supports — and what it doesn't.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section">
+      <div class="prose">
+
+        <h2>The Core Insight Most Athletes Miss</h2>
+        <p>
+          One of the most important — and most commonly misunderstood — findings in hydration research is this: <strong>sodium replacement is not always necessary, and when it is, the amount required is far less than most athletes think.</strong>
+        </p>
+        <p>
+          The reason comes down to basic physiology. Sweat is hypotonic to plasma — it contains less sodium than your blood. This means that when you sweat and don't replace the fluid, your blood sodium concentration actually rises. You only start to dilute it (and therefore need to add sodium) once you're replacing a significant proportion of what you've lost.
+        </p>
+
+        <blockquote>
+          "Quantified sodium replacement is only necessary once fluid replacement exceeds approximately 60–80% of losses." — McCubbin et al. (2024)
+        </blockquote>
+
+        <h2>When Does Sodium Actually Matter?</h2>
+        <p>
+          Based on McCubbin's modelling work, there are essentially two conditions that need to be met before targeted sodium replacement makes a meaningful difference:
+        </p>
+        <p>
+          First, you need to be replacing a substantial proportion of your fluid losses — somewhere above 60–70%. If you're only drinking modestly, your plasma sodium is already rising as you lose fluid, and adding more sodium is redundant.
+        </p>
+        <p>
+          Second, the session or event needs to be long enough for these dynamics to play out — typically sessions of 90 minutes or more are where sodium starts to matter, and the science is clearest for events over 3 hours.
+        </p>
+
+        <h2>How Much Sodium Do You Need?</h2>
+        <p>
+          If both conditions above are met, the research supports replacing approximately 30–65% of your whole-body sweat sodium concentration. The recommendation to start is around 50–60% of your sweat sodium concentration, expressed in mg per litre of fluid you're drinking.
+        </p>
+        <p>
+          Your sweat sodium concentration will be somewhere in the range of 20–80 mmol/L (roughly 460–1840 mg/L). The average sits around 40 mmol/L. At the 55% replacement level, that works out to roughly 500 mg of sodium per litre of sweat — which is considerably less than many commercial products recommend.
+        </p>
+
+        <h2>The Role of Sodium in Drinking Behaviour</h2>
+        <p>
+          Even in scenarios where direct sodium replacement isn't strictly necessary for plasma osmolality, sodium still plays a useful role: it drives thirst. Athletes who consume some sodium during exercise tend to drink more voluntarily, which helps offset fluid losses more consistently.
+        </p>
+        <p>
+          This is practically useful for athletes who struggle to drink enough during exercise — a modest amount of sodium in your drink can help you consume more fluid without forcing it.
+        </p>
+
+        <h2>The Practical Takeaway</h2>
+        <p>
+          For most athletes in most training sessions (under 60–90 minutes), sodium replacement is not a priority. For longer sessions and events, it matters — but the amount is modest and highly individual.
+        </p>
+        <p>
+          The most important step is understanding your own sweat rate through regular testing. Use the <a href="/calculators/sweat-rate">Sweat Rate Calculator</a> to get personalised fluid and sodium targets based on your actual data.
+        </p>
+
+        <h2>References</h2>
+        <p style="font-size:13px; color:var(--gem-muted);">
+          McCubbin AJ, Irwin CG, Costa RJS (2024). Nourishing Physical Productivity and Performance On a Warming Planet. <em>Current Nutrition Reports</em> 13:399–411.<br/><br/>
+          McCubbin AJ (2023). Modelling sodium requirements of athletes across a variety of exercise scenarios. <em>Eur J Sport Sci</em> 23(6):992–1000.
+        </p>
+
+      </div>
+
+      <div class="post-cta">
+        <div class="post-cta-inner">
+          <div class="post-cta-icon">🧮</div>
+          <div>
+            <h3>Calculate Your Personal Targets</h3>
+            <p>Use the Sweat Rate Calculator to get evidence-based fluid and sodium recommendations based on your actual sweat data.</p>
+            <a href="/calculators/sweat-rate" class="btn-primary" style="margin-top:16px; display:inline-flex;">Open Calculator →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</Layout>
+
+<style>
+  .post-header {
+    background: linear-gradient(135deg, var(--gem-deep) 0%, var(--gem-mid) 100%);
+    color: white;
+    padding: 60px 0 56px;
+  }
+
+  .post-meta-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .back-link {
+    font-size: 13px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .back-link:hover { opacity: 1; }
+
+  .post-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 800px;
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.65;
+    margin-bottom: 20px;
+  }
+
+  .post-lead {
+    font-size: 18px;
+    opacity: 0.85;
+    max-width: 660px;
+    line-height: 1.6;
+  }
+
+  .post-cta {
+    margin-top: 56px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .post-cta-inner {
+    background: var(--gem-pale);
+    border: 1px solid var(--gem-border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .post-cta-icon { font-size: 36px; flex-shrink: 0; }
+
+  .post-cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 8px;
+  }
+
+  .post-cta p {
+    font-size: 14px;
+    color: var(--gem-muted);
+    line-height: 1.6;
+  }
+</style>

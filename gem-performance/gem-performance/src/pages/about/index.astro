@@ -1,0 +1,165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="About" description="About GEM Performance and G.E.McConnochie PhD.">
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-tag">About</div>
+      <h1>GEM Performance</h1>
+      <p>Disseminating sport science into performance gems — tools and research summaries to support peak performance.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-main prose">
+          <h2>The Mission</h2>
+          <p>
+            There is a significant gap between what sport science research tells us and what athletes and coaches actually apply in practice. GEM Performance exists to close that gap — translating peer-reviewed research into clear, actionable tools and summaries that support better decisions in training and competition.
+          </p>
+          <p>
+            Every tool, every article, every recommendation on this site is grounded in the best available evidence. Where the science is uncertain, that uncertainty is communicated clearly. Where strong consensus exists, it's translated into practical application.
+          </p>
+
+          <h2>About the Author</h2>
+          <p>
+            GEM Performance is created by <strong>G.E.McConnochie PhD</strong> — a sport scientist with a research background in endurance performance, physiology, and nutrition. The PhD designation isn't a credential flex; it's a commitment to rigour. Everything published here meets the standards expected in peer-reviewed literature.
+          </p>
+
+          <h2>Why "GEM"?</h2>
+          <p>
+            GEM stands for two things simultaneously: the initials of the founder, and the metaphor of a gem — something valuable, refined through pressure, and cut to reveal its best properties. Sport science research is the raw material. GEM Performance does the cutting.
+          </p>
+
+          <h2>Disclaimer</h2>
+          <p>
+            All tools and content on this site are for educational purposes only and do not constitute medical or clinical advice. For personalised guidance, consult a qualified sports dietitian, exercise physiologist, or sports medicine professional.
+          </p>
+        </div>
+
+        <div class="about-sidebar">
+          <div class="sidebar-card">
+            <img src="/logo.png" alt="GEM Performance" class="sidebar-logo" />
+            <div class="sidebar-name">GEM Performance</div>
+            <div class="sidebar-author">G.E.McConnochie PhD</div>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-stat">
+              <div class="sidebar-stat-val">PhD</div>
+              <div class="sidebar-stat-label">Qualification</div>
+            </div>
+            <div class="sidebar-stat">
+              <div class="sidebar-stat-val">Evidence-based</div>
+              <div class="sidebar-stat-label">Approach</div>
+            </div>
+            <div class="sidebar-stat">
+              <div class="sidebar-stat-val">Free</div>
+              <div class="sidebar-stat-label">All tools & content</div>
+            </div>
+          </div>
+
+          <div class="sidebar-card" style="margin-top:16px;">
+            <div class="sidebar-section-title">Quick Links</div>
+            <a href="/calculators/sweat-rate" class="sidebar-link">💧 Sweat Rate Calculator</a>
+            <a href="/blog" class="sidebar-link">📖 Blog Posts</a>
+            <a href="/calculators" class="sidebar-link">🧮 All Tools</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-sidebar { order: -1; }
+  }
+
+  .sidebar-card {
+    background: white;
+    border: 1px solid var(--gem-border);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .sidebar-logo {
+    width: 80px;
+    margin: 0 auto 16px;
+    object-fit: contain;
+  }
+
+  .sidebar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 4px;
+  }
+
+  .sidebar-author {
+    font-size: 13px;
+    color: var(--gem-muted);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--gem-border);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-stat {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-stat-val {
+    font-weight: 600;
+    color: var(--gem-deep);
+    font-size: 15px;
+  }
+
+  .sidebar-stat-label {
+    font-size: 12px;
+    color: var(--gem-muted);
+  }
+
+  .sidebar-section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gem-muted);
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--gem-muted);
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .sidebar-link:hover {
+    background: var(--gem-pale);
+    color: var(--gem-deep);
+  }
+</style>

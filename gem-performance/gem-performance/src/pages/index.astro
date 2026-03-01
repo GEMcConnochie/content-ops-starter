@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Sport Science · Performance Tools · Research</div>
+        <h1 class="hero-title">
+          Performance<br/>
+          <em>Gems</em> for<br/>
+          Every Athlete
+        </h1>
+        <p class="hero-sub">
+          Disseminating sport science into performance gems — tools and research summaries to support peak performance.
+          <span class="hero-byline">By G.E.McConnochie PhD</span>
+        </p>
+        <div class="hero-ctas">
+          <a href="/calculators" class="btn-primary">Explore Tools →</a>
+          <a href="/blog" class="btn-ghost">Read the Research</a>
+        </div>
+      </div>
+      <div class="hero-gem">
+        <img src="/logo.png" alt="GEM Performance" class="hero-logo-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="section pillars">
+    <div class="container">
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-icon">💎</div>
+          <h3>Research Summaries</h3>
+          <p>Complex sport science translated into clear, actionable insights — without the jargon.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🧮</div>
+          <h3>Performance Calculators</h3>
+          <p>Evidence-based tools that turn your individual data into personalised recommendations.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔬</div>
+          <h3>PhD-Level Rigour</h3>
+          <p>Every recommendation is grounded in peer-reviewed research, cited and explained.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Calculators -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Tools</div>
+        <h2 class="section-title">Performance Calculators</h2>
+        <p class="section-sub">Individual data, evidence-based outputs. No guesswork.</p>
+      </div>
+      <div class="card-grid">
+        <a href="/calculators/sweat-rate" class="gem-card">
+          <div class="gem-card-body">
+            <span class="gem-card-tag">Hydration</span>
+            <h3>Sweat Rate Calculator</h3>
+            <p>Calculate your personal sweat rate, fluid replacement targets, and sodium requirements based on your actual test data and the latest research.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">McCubbin et al., 2024</span>
+            <span class="gem-link">Use tool →</span>
+          </div>
+        </a>
+        <div class="gem-card gem-card-coming">
+          <div class="gem-card-body">
+            <span class="gem-card-tag" style="background:#f0f0f0; color:#aaa;">Coming Soon</span>
+            <h3>Carbohydrate Periodisation</h3>
+            <p>Plan your carbohydrate intake around training load and session goals.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">In development</span>
+          </div>
+        </div>
+        <div class="gem-card gem-card-coming">
+          <div class="gem-card-body">
+            <span class="gem-card-tag" style="background:#f0f0f0; color:#aaa;">Coming Soon</span>
+            <h3>Heat Acclimation Planner</h3>
+            <p>Optimise your heat preparation protocol for competition in hot environments.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">In development</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts -->
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Research</div>
+        <h2 class="section-title">Latest from the Blog</h2>
+        <p class="section-sub">Sport science, made useful.</p>
+      </div>
+      <div class="card-grid">
+        <a href="/blog/hydration-sodium-guide" class="gem-card">
+          <div class="gem-card-body">
+            <span class="gem-card-tag">Hydration</span>
+            <h3>Sodium & Hydration: What the Research Actually Says</h3>
+            <p>A deep-dive into when sodium replacement matters, when it doesn't, and how to find your personal sweet spot.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">Mar 2025</span>
+            <span class="gem-link">Read →</span>
+          </div>
+        </a>
+        <a href="/blog/heat-stress-nutrition" class="gem-card">
+          <div class="gem-card-body">
+            <span class="gem-card-tag">Nutrition</span>
+            <h3>Nourishing Performance on a Warming Planet</h3>
+            <p>How climate change is reshaping nutrition strategies for athletes and what you can do about it right now.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">Feb 2025</span>
+            <span class="gem-link">Read →</span>
+          </div>
+        </a>
+        <a href="/blog/critical-velocity-running" class="gem-card">
+          <div class="gem-card-body">
+            <span class="gem-card-tag">Training</span>
+            <h3>Critical Velocity: The Training Threshold You Should Know</h3>
+            <p>Understanding the boundary between heavy and severe intensity and why it matters for your training zones.</p>
+          </div>
+          <div class="gem-card-footer">
+            <span class="gem-card-date">Jan 2025</span>
+            <span class="gem-link">Read →</span>
+          </div>
+        </a>
+      </div>
+      <div style="margin-top:32px; text-align:center;">
+        <a href="/blog" class="btn-ghost">View all posts →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About strip -->
+  <section class="section about-strip">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-gem-icon">💎</div>
+        <div class="about-text">
+          <h2>About GEM Performance</h2>
+          <p>GEM Performance was created to bridge the gap between sport science research and practical application. Every tool and article is built on peer-reviewed evidence, designed to help athletes and coaches make better decisions.</p>
+          <a href="/about" class="btn-primary" style="margin-top:20px; display:inline-flex;">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--gem-deep) 0%, var(--gem-mid) 50%, #4a2f9a 100%);
+    color: white;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,112,232,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(157,78,221,0.15) 0%, transparent 50%);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-gem { display: none; }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.0;
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gem-light);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 460px;
+  }
+
+  .hero-byline {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-gem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-logo-img {
+    width: min(380px, 90%);
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.4));
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  /* Pillars */
+  .pillars { background: white; }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+
+  .pillar {
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .pillar-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .pillar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gem-deep);
+    margin-bottom: 10px;
+  }
+
+  .pillar p { font-size: 14px; color: var(--gem-muted); line-height: 1.6; }
+
+  /* Section header */
+  .section-header { margin-bottom: 36px; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--gem-pale);
+    color: var(--gem-bright);
+    border-radius: 6px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* Tinted section */
+  .section-tinted { background: var(--gem-pale); }
+
+  /* About strip */
+  .about-strip { background: var(--gem-deep); color: white; }
+
+  .about-inner {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .about-gem-icon {
+    font-size: 48px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .about-text p {
+    opacity: 0.75;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .gem-card-coming { opacity: 0.6; pointer-events: none; }
+</style>
